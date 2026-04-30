@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2>{{ object.title }}</h2>
+        <p class="text-muted">⏱ {{ object.prep_time }} mins | 🍽 {{ object.servings }} servings | {{ object.difficulty }}</p>
+        <p>{{ object.description }}</p>
+
+        <h5 class="mt-3">Ingredients</h5>
+        <ul>
+            {% for ri in object.recipeingredient_set.all %}
+            <li>{{ ri.quantity }} {{ ri.unit }} — {{ ri.ingredient.name }}</li>
+            {% empty %}
+            <li>No ingredients added.</li>
+            {% endfor %}
+        </ul>
+
+        <h5 class="mt-3">Instructions</h5>
+        <p>{{ object.instructions|linebreaks }}</p>
+
+        <div class="mt-3 d-flex gap-2">
+            <a href="{% url 'recipe-update' object.pk %}" class="btn btn-outline-secondary">Edit</a>
+            <a href="{% url 'recipe-delete' object.pk %}" class="btn btn-outline-danger">Delete</a>
+            <a href="{% url 'recipe-list' %}" class="btn btn-outline-success">Back to Recipes</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

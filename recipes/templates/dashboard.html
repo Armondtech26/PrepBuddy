@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ user.username }}! 👋</h2>
+<p class="text-muted">Here are your recently added recipes.</p>
+
+<div class="row mt-3">
+    {% for recipe in recipes %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ recipe.title }}</h5>
+                <p class="text-muted mb-1">⏱ {{ recipe.prep_time }} mins | {{ recipe.difficulty }}</p>
+                <a href="{% url 'recipe-detail' recipe.pk %}" class="btn btn-success btn-sm">View</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No recipes yet. <a href="{% url 'recipe-create' %}">Add your first one!</a></p>
+    {% endfor %}
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'recipe-create' %}" class="btn btn-success me-2">+ New Recipe</a>
+    <a href="{% url 'mealplan-create' %}" class="btn btn-outline-success">+ New Meal Plan</a>
+</div>
+{% endblock %}

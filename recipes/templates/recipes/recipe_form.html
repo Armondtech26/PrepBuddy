@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2>{% if object %}Edit Recipe{% else %}New Recipe{% endif %}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <h5 class="mt-4">Ingredients</h5>
+            {{ formset.management_form }}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Ingredient Name</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="ingredient-body">
+                    {% for f in formset %}
+                    <tr>
+                        <td>{{ f.ingredient_name }}</td>
+                        <td>{{ f.quantity }}</td>
+                        <td>{{ f.unit }}</td>
+                        <td>{{ f.DELETE }}</td>
+                        {{ f.id }}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <button type="submit" class="btn btn-success">Save Recipe</button>
+            <a href="{% url 'recipe-list' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

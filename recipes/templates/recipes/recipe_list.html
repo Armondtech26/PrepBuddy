@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Recipes</h2>
+    <a href="{% url 'recipe-create' %}" class="btn btn-success">+ New Recipe</a>
+</div>
+
+<div class="row">
+    {% for recipe in object_list %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ recipe.title }}</h5>
+                <p class="text-muted mb-1">⏱ {{ recipe.prep_time }} mins | 🍽 {{ recipe.servings }} servings</p>
+                <span class="badge bg-success mb-2">{{ recipe.difficulty }}</span>
+                <p class="card-text">{{ recipe.description|truncatewords:15 }}</p>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a href="{% url 'recipe-detail' recipe.pk %}" class="btn btn-sm btn-outline-success">View</a>
+                <a href="{% url 'recipe-update' recipe.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <a href="{% url 'recipe-delete' recipe.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No recipes yet. <a href="{% url 'recipe-create' %}">Add your first one!</a></p>
+    {% endfor %}
+</div>
+{% endblock %}

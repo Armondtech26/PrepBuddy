@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>My Meal Plans</h2>
+    <a href="{% url 'mealplan-create' %}" class="btn btn-success">+ New Meal Plan</a>
+</div>
+
+<div class="row">
+    {% for plan in object_list %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Week of {{ plan.week_start_date }}</h5>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a href="{% url 'mealplan-detail' plan.pk %}" class="btn btn-sm btn-outline-success">View</a>
+                <a href="{% url 'shopping-list' plan.pk %}" class="btn btn-sm btn-outline-secondary">Shopping List</a>
+                <a href="{% url 'mealplan-delete' plan.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No meal plans yet. <a href="{% url 'mealplan-create' %}">Create one!</a></p>
+    {% endfor %}
+</div>
+{% endblock %}
